@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: |cffffd100Bien|rNourri
+## Author: Audron
+## Version: 1.0.0
+## Notes: Makes food, drink and potion tooltips readable (frFR client). Hold Shift for the original text.
+## Notes-frFR: Rend lisibles les tooltips de nourriture, de boisson et de potion : PV, mana et buff en bref, avec des icônes. Maj affiche le texte du jeu.
+## IconTexture: Interface\AddOns\BienNourri\Media\Logo
+## X-License: MIT
+
+Core.lua
