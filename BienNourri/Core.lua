@@ -301,13 +301,18 @@ if not GameTooltip then return end -- chargé hors du jeu, pour les tests
 -- Dernière ligne réécrite de chaque tooltip : { line, original, short }.
 local rewritten = setmetatable({}, { __mode = "k" })
 
+-- Valeur « secrète » : le jeu interdit aux addons de la comparer.
+local function isSecret(value)
+    return issecretvalue ~= nil and issecretvalue(value)
+end
+
 local function processTooltip(tooltip)
     local name = tooltip and tooltip.GetName and tooltip:GetName()
     if not name then return end
     for i = 1, tooltip:NumLines() do
         local line = _G[name .. "TextLeft" .. i]
         local original = line and line:GetText()
-        local short = line and transform(original)
+        local short = line and not isSecret(original) and transform(original)
         if short then
             rewritten[tooltip] = { line = line, original = original, short = short }
             if IsShiftKeyDown() then return end -- Maj : texte du jeu
@@ -327,9 +332,12 @@ watcher:SetScript("OnEvent", function(_, _, key)
     local shift = IsShiftKeyDown()
     for tooltip, entry in pairs(rewritten) do
         local from = shift and entry.short or entry.original
-        if tooltip:IsShown() and entry.line:IsShown() and entry.line:GetText() == from then
-            entry.line:SetText(shift and entry.original or entry.short)
-            tooltip:Show()
+        if tooltip:IsShown() and entry.line:IsShown() then
+            local current = entry.line:GetText()
+            if not isSecret(current) and current == from then
+                entry.line:SetText(shift and entry.original or entry.short)
+                tooltip:Show()
+            end
         end
     end
 end)

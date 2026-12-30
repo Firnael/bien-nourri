@@ -7,5 +7,5 @@ max_line_length = false   -- tooltip texts are kept whole, one string a line
 -- The game's API and UI, read only.
 read_globals = {
     "CreateFrame", "Enum", "GameTooltip", "GetLocale", "ITEM_SPELL_TRIGGER_ONUSE",
-    "IsShiftKeyDown", "ItemRefTooltip", "TooltipDataProcessor",
+    "IsShiftKeyDown", "ItemRefTooltip", "TooltipDataProcessor", "issecretvalue",
 }
